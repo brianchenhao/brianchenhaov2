@@ -1,8 +1,8 @@
 # brianchenhaov2
 
 Second iteration of [brianchenhao.com](https://brianchenhao.com) — a
-single-page React + Vite portfolio with a rigged 3D character whose head
-follows the cursor, scroll-driven animation throughout, and a Gemini-backed
+single-page React + Vite portfolio with an interactive 2.5D portrait whose head and eyes
+follow the cursor, scroll-driven animation throughout, and a Gemini-backed
 chat box.
 
 What changed from v1:
@@ -21,7 +21,7 @@ What changed from v1:
 
 ## Stack
 
-React 19 · Vite · Tailwind v4 · Motion · react-three-fiber ·
+React 19 · Vite · Tailwind v4 · Motion ·
 Supabase Edge Functions (Deno) · Gemini 2.5 Flash · Vercel
 
 ## Local dev

@@ -1,13 +1,5 @@
-import { Suspense, useRef } from 'react'
-import { Canvas } from '@react-three/fiber'
 import { motion, useReducedMotion } from 'motion/react'
-import type { Bone } from 'three'
-import { Character } from './Character'
 import { ChatBox } from './ChatBox'
-import { HeadTracker } from './HeadTracker'
-import { IdleHeadMotion } from './IdleHeadMotion'
-import { AimCameraAtHead } from './AimCameraAtHead'
-import { useIsMobile } from '../../hooks/useIsMobile'
 import { about } from '../../data/about'
 import { profile } from '../../data/profile'
 
@@ -40,10 +32,6 @@ function AnimatedHeadline({ text }: { text: string }) {
 }
 
 export function Hero() {
-  const isMobile = useIsMobile()
-  const reduce = useReducedMotion()
-  const headBoneRef = useRef<Bone | null>(null)
-
   // Everything in the intro column enters in a single choreographed sequence.
   const enter = (delay: number) => ({
     initial: { opacity: 0, y: 18 },
@@ -58,8 +46,7 @@ export function Hero() {
   return (
     <section id="hero" className="relative w-full">
       {/* The hero owns the first viewport. Below md the layout stacks so the
-       * canvas sits under the intro — phones can't track a cursor anyway and
-       * see the PNG fallback instead. */}
+       * portrait sits under the intro. */}
       <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-10 px-6 py-20 md:flex-row md:items-center md:gap-12 md:py-0">
         <div className="flex flex-col justify-center gap-6 md:w-1/2">
           <motion.p
@@ -108,27 +95,17 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
-          /* max-h caps the column on very tall viewports — a phone in desktop
-           * mode reports ~980x2100, which made this 2016px tall against a
-           * 417px width (0.21 aspect) and left the camera framing a sliver. */
-          className="relative h-[55vh] max-h-[560px] w-full md:h-screen md:max-h-[860px] md:w-1/2"
+          className="flex w-full items-end justify-center md:h-screen md:max-h-[860px] md:w-1/2"
         >
-          {/* The character renders on every device — only what drives the head
-           * changes, since a touch screen has no cursor to follow. dpr is
-           * capped so a 3x phone screen doesn't render 9x the pixels. */}
-          <Canvas camera={{ position: [0, 1.5, 3], fov: 28 }} dpr={[1, 2]}>
-            <ambientLight intensity={0.6} />
-            <directionalLight position={[5, 5, 5]} intensity={0.9} />
-            <Suspense fallback={null}>
-              <Character headBoneRef={headBoneRef} />
-            </Suspense>
-            <AimCameraAtHead headBoneRef={headBoneRef} />
-            {isMobile ? (
-              <IdleHeadMotion headBoneRef={headBoneRef} enabled={!reduce} />
-            ) : (
-              <HeadTracker headBoneRef={headBoneRef} />
-            )}
-          </Canvas>
+          {/* 2.5D portrait: a custom element from /public/portrait-25d.js
+           * (loaded in index.html). It is always square, so only the width is
+           * set. It handles pointer tracking, idle sway, touch, reduced motion
+           * and the no-WebGL fallback itself. Its bottom 7% fades out, so it
+           * sits flush with the bottom of the column. */}
+          <portrait-25d
+            label="Portrait of Brian Chen"
+            style={{ width: 'min(100%, 80vmin, 560px)' }}
+          />
         </motion.div>
       </div>
 

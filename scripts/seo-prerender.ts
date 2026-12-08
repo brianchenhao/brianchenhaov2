@@ -15,7 +15,7 @@ import { about } from '../src/data/about'
 import { certifications } from '../src/data/certifications'
 import { experience } from '../src/data/experience'
 import { extracurriculars } from '../src/data/extracurriculars'
-import { profile } from '../src/data/profile'
+import { contactEmail, profile, resumeUrl } from '../src/data/profile'
 import { projects } from '../src/data/projects'
 import { skillGroups } from '../src/data/skills'
 
@@ -43,6 +43,8 @@ export function buildStaticMarkup(): string {
   parts.push('<header><p>' + esc(profile.role) + '</p>')
   parts.push('<h1>' + esc(profile.name) + '</h1>')
   parts.push('<p>' + esc(about.tagline) + '</p>')
+  parts.push(`<a href="mailto:${esc(contactEmail)}">Email me</a>`)
+  parts.push(`<a href="${esc(resumeUrl)}">Download resume</a>`)
   parts.push(
     `<a href="${esc(profile.linkedinUrl)}" rel="noreferrer noopener">Connect on LinkedIn</a>`,
   )
@@ -56,7 +58,7 @@ export function buildStaticMarkup(): string {
   }
   parts.push('</ul></section>')
 
-  parts.push('<section id="skills-static"><h2>Technical skills</h2>')
+  parts.push('<section id="skills-static"><h2>Skills</h2>')
   for (const g of skillGroups) {
     parts.push('<h3>' + esc(g.title) + '</h3>')
     parts.push('<ul>' + g.items.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>')

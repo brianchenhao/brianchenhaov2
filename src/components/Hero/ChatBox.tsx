@@ -36,8 +36,8 @@ export function ChatBox() {
         ask the bot
       </p>
       <p className="mt-1 text-xs text-fg-muted">
-        Questions about Brian's work, stack, or experience. The bot has no
-        personal contact details — DM via LinkedIn for that.
+        Questions about Brian's work and experience. For anything else,
+        email brianchenhao@gmail.com.
       </p>
 
       <div

@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Brian Chen Jun Hao",
-    "role": "Software Engineer · Final-year CS",
+    "role": "Business Analyst · IT Systems",
     "githubUrl": "https://github.com/brianchenhao",
     "linkedinUrl": "https://www.linkedin.com/in/brianchenhao"
   },
@@ -9,135 +9,93 @@
     "facts": [
       {
         "label": "focus",
-        "value": "AI plumbing, security middleware, multi-tenant systems"
+        "value": "Requirements, process mapping, small-team systems"
       },
       {
-        "label": "stack",
-        "value": "Python / Dart / TypeScript"
+        "label": "tools",
+        "value": "Claude Code, Supabase, Vercel, Cloudflare, WhatsApp Cloud API"
       },
       {
         "label": "looking for",
-        "value": "internships — SWE, AI/ML, backend infra"
+        "value": "Full-time BA and IT systems roles, Singapore"
       }
     ],
-    "tagline": "Final-year CS student shipping production tools — a multi-tenant AI POS and an open-source ASGI security middleware on PyPI.",
+    "tagline": "I turn business needs into working systems: websites, CRMs and messaging tools for small teams.",
     "paragraphs": [
-      "I'm Brian. Final-year Computer Science student at INTI International University, working across mobile (Flutter), backend (FastAPI / SQLAlchemy), and applied AI (YOLO, LLM function calling).",
-      "My flagship work is two things. GEYAM — an AI-powered multi-tenant restaurant POS with real-time food tray recognition via fine-tuned YOLO, plus an LLM assistant that answers natural-language questions about live sales through function calling. And Antsilk — a drop-in ASGI security middleware published to PyPI that protects FastAPI apps with rate limiting, WAF pattern scanning, JWT validation, and structured attack logging in two lines of install.",
-      "I like building things that fail loudly, ship in a single docker compose, and explain themselves in a README. CAPM-certified. Currently looking for internships in software engineering, AI/ML, or backend infrastructure."
+      "I'm Brian, a Computer Science graduate (INTI International University, Dean's List) who turns business needs into working systems.",
+      "As the sole IT person at Ann Ong Advisory in Kuala Lumpur, I built the company website, integrated WhatsApp for client messaging, and built a CRM prototype around the sales team's deal flow. I documented everything and handed it over to the next IT hire.",
+      "Before that, at Yokogawa, I automated laptop setup and cut it from about 20 minutes to about 5 per machine. I also built Geyam, a restaurant POS that is live at geyam.com.",
+      "CAPM certified. Based in Johor Bahru and looking for full-time Business Analyst and IT systems roles in Singapore. I can interview in person and start immediately."
     ]
   },
   "skills": [
     {
       "items": [
-        "Python",
-        "Dart",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-        "Bash"
+        "Requirements gathering",
+        "Process mapping",
+        "Prototyping",
+        "Handover documentation"
       ],
-      "title": "languages"
+      "title": "business analysis"
     },
     {
       "items": [
-        "Flutter",
-        "React",
-        "Vite",
-        "HTML",
-        "CSS",
-        "Tailwind"
+        "CAPM certified",
+        "Vendor liaison",
+        "Account and platform setup"
       ],
-      "title": "frontend"
+      "title": "project coordination"
     },
     {
       "items": [
-        "FastAPI",
-        "SQLAlchemy",
-        "Alembic",
-        "PostgreSQL",
-        "Redis",
-        "Firebase"
-      ],
-      "title": "backend"
-    },
-    {
-      "items": [
-        "Docker",
-        "AWS Amplify",
+        "Claude Code",
+        "ChatGPT",
+        "Supabase",
+        "Vercel",
         "Cloudflare",
-        "Cloudflare Tunnel",
-        "DigitalOcean",
-        "Hostinger"
+        "WhatsApp Cloud API"
       ],
-      "title": "cloud / infra"
+      "title": "platforms and tools"
     },
     {
       "items": [
-        "YOLO (Ultralytics)",
-        "Qwen 2.5 LLM",
-        "function calling",
-        "Gemini API",
-        "Pandas",
-        "NumPy"
+        "SEO",
+        "Domain and email setup",
+        "Web deployment",
+        "Laptop setup",
+        "Basic troubleshooting"
       ],
-      "title": "ai / llm"
-    },
-    {
-      "items": [
-        "ASGI middleware",
-        "WAF pattern scanning",
-        "rate limiting",
-        "JWT / OAuth 2.0",
-        "CORS hardening"
-      ],
-      "title": "security"
-    },
-    {
-      "items": [
-        "Git",
-        "REST APIs",
-        "WebSockets",
-        "multi-tenant architecture",
-        "Billplz",
-        "Apros"
-      ],
-      "title": "tooling"
+      "title": "it and web"
     }
   ],
   "projects": [
     {
       "tag": "flagship",
-      "name": "GEYAM",
+      "name": "Geyam",
       "links": {
         "live": "https://geyam.com"
       },
       "stack": [
-        "Flutter",
-        "FastAPI",
-        "YOLO (Ultralytics)",
-        "Qwen 2.5 LLM",
-        "PostgreSQL",
-        "Billplz",
-        "Cloudflare"
+        "Multi-restaurant",
+        "AI item recognition",
+        "AI sales assistant",
+        "Inventory",
+        "Billplz payments"
       ],
-      "tagline": "AI-powered multi-tenant restaurant POS with live vision + LLM assistant.",
-      "description": "Cross-platform POS with multi-tenant isolation, real-time food tray recognition via a fine-tuned YOLO model, and an LLM assistant (\"GEYAM, tell me sales today\") that uses function calling to query live transactions. Integrated Billplz payments and deployed end-to-end with custom DNS via Cloudflare."
+      "tagline": "Restaurant POS, live at geyam.com.",
+      "description": "Scoped and delivered a restaurant POS that serves multiple restaurants from one system. Features AI item recognition at checkout, an AI sales assistant, inventory management, receipt generation and Billplz payments."
     },
     {
-      "tag": "flagship",
-      "name": "Antsilk",
-      "links": {
-        "live": "https://antsilk.com"
-      },
+      "tag": "ongoing",
+      "name": "Home server",
       "stack": [
-        "Python",
-        "ASGI",
-        "FastAPI",
-        "PyPI"
+        "Ubuntu Server",
+        "SSH",
+        "Docker",
+        "Tailscale"
       ],
-      "tagline": "Open-source ASGI security middleware for FastAPI — two lines to install.",
-      "description": "Drop-in Python library that protects ASGI apps with bundled rate limiting, WAF pattern scanning, JWT validation, and structured attack logging. Two-line install. Published to PyPI; deployed on Geyam in production for live attack telemetry."
+      "tagline": "A home server set up on an old ThinkPad.",
+      "description": "Set up Ubuntu Server on a ThinkPad with SSH, Docker and Tailscale."
     },
     {
       "tag": "ongoing",
@@ -146,16 +104,13 @@
         "repo": "https://github.com/brianchenhao/brianchenhaov2"
       },
       "stack": [
-        "React 19",
-        "Vite",
-        "Motion",
-        "react-three-fiber",
-        "Supabase Edge Functions",
-        "Gemini 2.5 Flash",
+        "React",
+        "Supabase",
+        "Gemini",
         "Vercel"
       ],
-      "tagline": "This site, v2. 3D head-tracking character, scroll animation, Gemini-backed chat.",
-      "description": "Single-page React + Vite portfolio with a rigged GLB whose head bone follows the cursor and Motion-driven animation throughout. The chat box is backed by a Supabase Edge Function that rate-limits per IP via Postgres and proxies to Gemini — no servers to keep alive. Frontend hosted on Vercel."
+      "tagline": "This site, with a chat box that answers questions about my work.",
+      "description": "My own portfolio site, built and hosted by me. The chat box answers visitor questions using only the facts on this page."
     },
     {
       "tag": "hackathon",
@@ -166,22 +121,34 @@
         "React"
       ],
       "tagline": "Hackathon: AI medical chat system deployed on AWS Amplify. Top 15 finalist.",
-      "description": "Co-built and deployed an AI medical chat system on AWS Amplify in a 48-hour team hackathon. Reached top 15 out of the open field."
+      "description": "Co-built and deployed an AI medical chat system on AWS Amplify in a 48-hour team hackathon. Reached the top 15."
     },
     {
       "tag": "hackathon",
-      "name": "GboBuy — dEVMatch 2024",
+      "name": "GloBuy — dEVMatch 2024",
       "stack": [
         "Aptos",
-        "Move",
         "Smart Contracts",
         "React"
       ],
       "tagline": "Hackathon: decentralised e-commerce on Aptos. 2nd place.",
-      "description": "Co-built GboBuy, a decentralised e-commerce platform on the Aptos blockchain with smart-contract-backed listings and escrow. Placed 2nd in a 48-hour team hackathon."
+      "description": "Co-built GloBuy, a decentralised e-commerce platform on the Aptos blockchain. Placed 2nd in a 48-hour team hackathon."
     }
   ],
   "experience": [
+    {
+      "end": "2026-10",
+      "org": "Ann Ong Advisory, Kuala Lumpur",
+      "role": "IT Systems Intern",
+      "start": "2026-06",
+      "bullets": [
+        "Built the company website from the owner's brief, launched it on a .com.my domain with SEO, and automated SEO blog posting with scheduled Claude routines.",
+        "Integrated Meta WhatsApp Cloud API for client messaging and broadcasts.",
+        "Built a CRM prototype around the sales team's deal flow, with sign-in, per-user access and search.",
+        "Set up custom-domain email; verified Google Maps, WeChat, Xiaohongshu and WhatsApp accounts.",
+        "Documented and handed over all systems for the next IT hire."
+      ]
+    },
     {
       "end": "2023-07",
       "org": "Yokogawa",
@@ -189,9 +156,9 @@
       "start": "2023-05",
       "bullets": [
         "Automated laptop provisioning scripts, cutting setup time from ~20 to ~5 minutes per machine.",
-        "Built update-notification flow that reduced reminder turnaround from ~45 to ~15 minutes per rollout.",
+        "Bulk-emailed update notifications, cutting reminder time from ~45 to ~15 minutes per rollout.",
         "Supported hardware procurement, including vendor sourcing and requisitions.",
-        "Resolved hardware, software, and network issues remotely (AnyDesk) and on-site."
+        "Resolved hardware, software and network issues remotely (AnyDesk) and on-site."
       ]
     }
   ],
@@ -202,19 +169,29 @@
       "issuer": "PMI"
     },
     {
-      "name": "AWS Academy Graduate — Generative AI Foundations",
+      "name": "Gemini Certified University Student",
+      "year": 2026,
+      "issuer": "Google"
+    },
+    {
+      "name": "Introduction to Claude Cowork",
+      "year": 2026,
+      "issuer": "Anthropic"
+    },
+    {
+      "name": "AWS Academy: Generative AI Foundations",
       "year": 2025,
       "issuer": "AWS"
     },
     {
-      "name": "AWS Academy Graduate — Machine Learning for NLP",
+      "name": "AWS Academy: Machine Learning Foundations",
       "year": 2025,
       "issuer": "AWS"
     },
     {
-      "name": "Artificial Intelligence Fundamentals",
+      "name": "AWS Academy: Machine Learning for NLP",
       "year": 2025,
-      "issuer": "IBM"
+      "issuer": "AWS"
     },
     {
       "name": "CCNA: Introduction to Networks",
@@ -225,17 +202,10 @@
   "extracurriculars": [
     {
       "end": "2024-12",
-      "org": "INTI Tech Club",
+      "org": "INTI IU Tech Club",
       "role": "Treasurer",
       "start": "2024-01",
-      "summary": "Managed club finances and coordinated external communications for tech events. Handled event planning end-to-end."
-    },
-    {
-      "end": "present",
-      "org": "Antsilk (open source)",
-      "role": "Maintainer",
-      "start": "2025-01",
-      "summary": "Maintain the Antsilk ASGI security middleware on PyPI — issue triage, release cuts, and production telemetry from the Geyam deployment."
+      "summary": "Managed club finances and coordinated external communications and planning for tech events."
     }
   ]
 }

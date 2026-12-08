@@ -5,7 +5,7 @@ import { skillGroups } from '../data/skills'
 
 export function Skills() {
   return (
-    <Section id="skills" eyebrow="02" title="Technical skills">
+    <Section id="skills" eyebrow="02" title="Skills">
       <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" gap={0.07}>
         {skillGroups.map(({ title, items }) => (
           <StaggerItem key={title} className="h-full">

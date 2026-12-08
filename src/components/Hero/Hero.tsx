@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ChatBox } from './ChatBox'
 import { about } from '../../data/about'
-import { profile } from '../../data/profile'
+import { contactEmail, profile, resumeUrl } from '../../data/profile'
 
 /* Word-by-word entrance for the headline. Each word rises out of an
  * overflow-clipped span so the reveal reads as a "lift" rather than a fade. */
@@ -67,23 +67,31 @@ export function Hero() {
             className="flex flex-wrap items-center gap-3 pt-2"
           >
             <motion.a
+              href={`mailto:${contactEmail}`}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+            >
+              Email me
+            </motion.a>
+            <motion.a
+              href={resumeUrl}
+              download
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+            >
+              Download resume
+            </motion.a>
+            <motion.a
               href={profile.linkedinUrl}
               target="_blank"
               rel="noreferrer noopener"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              Connect on LinkedIn
-              <span aria-hidden="true">→</span>
-            </motion.a>
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
             >
-              See projects
+              Connect on LinkedIn
             </motion.a>
           </motion.div>
           <motion.div {...enter(0.85)}>

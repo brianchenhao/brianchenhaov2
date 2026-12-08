@@ -1,4 +1,4 @@
-import { profile } from '../data/profile'
+import { contactEmail, profile, resumeUrl } from '../data/profile'
 
 export function Footer() {
   // Year is computed at render rather than build, so it stays correct on a
@@ -12,6 +12,12 @@ export function Footer() {
           © {year} {profile.name}
         </p>
         <nav className="flex items-center gap-5">
+          <a href={`mailto:${contactEmail}`} className="hover:text-accent">
+            Email
+          </a>
+          <a href={resumeUrl} download className="hover:text-accent">
+            Resume
+          </a>
           <a
             href={profile.linkedinUrl}
             target="_blank"

@@ -1,11 +1,12 @@
 // Supabase Edge Function backing the portfolio chat box. Replaces the v1
 // FastAPI + Cloudflare Tunnel backend: validates the request, rate-limits per
-// IP via a Postgres table, and proxies to Gemini with the hardcoded bio as the
-// system instruction.
+// IP via a Postgres table, and proxies to OpenRouter (free models) with the
+// hardcoded bio as the system message.
 //
 // Secrets (set via `supabase secrets set` or the dashboard):
-//   GEMINI_API_KEY  — required
-//   GEMINI_MODEL    — optional, defaults to gemini-2.5-flash
+//   OPENROUTER_API_KEY  — required
+//   OPENROUTER_MODEL    — optional, defaults to openrouter/free (OpenRouter
+//                         picks any free model that is up; costs nothing)
 // SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are injected automatically.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -15,7 +16,7 @@ const MAX_TURN_LENGTH = 2000;
 const MAX_HISTORY_TURNS = 6;
 const RATE_LIMIT_PER_HOUR = 10;
 
-const MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash";
+const MODEL = Deno.env.get("OPENROUTER_MODEL") ?? "openrouter/free";
 
 // CORS: the function is called directly from the browser. The anon key in the
 // Authorization header is public, so origin restriction is cosmetic — the real
@@ -93,6 +94,7 @@ not know the answer, say so plainly. Do not invent facts.
 - Gemini Certified University Student, Google (2026)
 - Introduction to Claude Cowork, Anthropic (2026)
 - AWS Academy: Generative AI Foundations, ML Foundations, ML for NLP (2025)
+- Artificial Intelligence Fundamentals, IBM (2025)
 - CCNA: Introduction to Networks, Cisco (2025)
 
 # Outside of work
@@ -201,47 +203,43 @@ Deno.serve(async (req) => {
     .lt("created_at", oneHourAgo)
     .then(() => {});
 
-  const apiKey = Deno.env.get("GEMINI_API_KEY")?.trim();
+  const apiKey = Deno.env.get("OPENROUTER_API_KEY")?.trim();
   if (!apiKey) {
-    console.error("GEMINI_API_KEY is not set");
+    console.error("OPENROUTER_API_KEY is not set");
     return json(500, { error: "internal error" });
   }
 
-  const contents = [
+  const messages = [
+    { role: "system", content: BRIAN_BIO },
     ...parsed.history.map((t) => ({
-      role: t.role,
-      parts: [{ text: t.content }],
+      role: t.role === "model" ? "assistant" : "user",
+      content: t.content,
     })),
-    { role: "user", parts: [{ text: parsed.message }] },
+    { role: "user", content: parsed.message },
   ];
 
-  const geminiRes = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: BRIAN_BIO }] },
-        contents,
-      }),
+  const aiRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${apiKey}`,
+      "HTTP-Referer": "https://brianchenhao.com",
+      "X-Title": "brianchenhao.com chat",
     },
-  );
+    body: JSON.stringify({ model: MODEL, messages, max_tokens: 600 }),
+  });
 
-  if (!geminiRes.ok) {
+  if (!aiRes.ok) {
     // Don't leak provider error messages to the client — they sometimes
     // include the model name, request id, or other internals.
-    console.error("gemini call failed", geminiRes.status, await geminiRes.text());
+    console.error("openrouter call failed", aiRes.status, await aiRes.text());
     return json(502, { error: "upstream model error" });
   }
 
-  const data = await geminiRes.json();
-  const reply: string | undefined =
-    data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const data = await aiRes.json();
+  const reply: string | undefined = data?.choices?.[0]?.message?.content?.trim();
   if (!reply) {
-    console.error("gemini returned empty response", JSON.stringify(data));
+    console.error("openrouter returned empty response", JSON.stringify(data));
     return json(502, { error: "upstream model error" });
   }
 

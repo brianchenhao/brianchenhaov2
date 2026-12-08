@@ -194,6 +194,11 @@
       "issuer": "AWS"
     },
     {
+      "name": "Artificial Intelligence Fundamentals",
+      "year": 2025,
+      "issuer": "IBM"
+    },
+    {
       "name": "CCNA: Introduction to Networks",
       "year": 2025,
       "issuer": "Cisco"

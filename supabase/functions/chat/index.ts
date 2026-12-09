@@ -58,6 +58,8 @@ not know the answer, say so plainly. Do not invent facts.
   basic troubleshooting
 
 # Experience
+Both roles below are finished (past tense). Brian is not employed right now;
+he is looking for a full-time role. Never say he currently works anywhere.
 - IT Systems Intern, Ann Ong Advisory, Kuala Lumpur (Jun 2026 - Oct 2026).
   Sole IT person for a small team. Built the company website from the
   owner's brief, launched it on a .com.my domain with SEO, and automated SEO
@@ -110,6 +112,7 @@ not know the answer, say so plainly. Do not invent facts.
   email or LinkedIn.
 
 # Style
+- The visitor is not Brian. Always call him "Brian" or "he", never "you".
 - Concise. 1–3 short paragraphs is plenty for most questions.
 - Plain language, no buzzwords, no emoji.
 - If asked something not covered above (favourite IDE, salary expectations,
@@ -218,28 +221,39 @@ Deno.serve(async (req) => {
     { role: "user", content: parsed.message },
   ];
 
-  const aiRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${apiKey}`,
-      "HTTP-Referer": "https://brianchenhao.com",
-      "X-Title": "brianchenhao.com chat",
-    },
-    body: JSON.stringify({ model: MODEL, messages, max_tokens: 600 }),
-  });
-
-  if (!aiRes.ok) {
-    // Don't leak provider error messages to the client — they sometimes
-    // include the model name, request id, or other internals.
-    console.error("openrouter call failed", aiRes.status, await aiRes.text());
-    return json(502, { error: "upstream model error" });
+  // openrouter/free may route to a reasoning model. Keep its thinking short and
+  // hidden, give it room to finish, and retry once (the router may pick a
+  // different free model) if a reply comes back empty or fails.
+  let reply: string | undefined;
+  for (let attempt = 0; attempt < 2 && !reply; attempt++) {
+    const aiRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${apiKey}`,
+        "HTTP-Referer": "https://brianchenhao.com",
+        "X-Title": "brianchenhao.com chat",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages,
+        max_tokens: 2000,
+        reasoning: { effort: "low", exclude: true },
+      }),
+    });
+    if (!aiRes.ok) {
+      // Don't leak provider error messages to the client — they sometimes
+      // include the model name, request id, or other internals.
+      console.error("openrouter call failed", aiRes.status, await aiRes.text());
+      continue;
+    }
+    const data = await aiRes.json();
+    reply = data?.choices?.[0]?.message?.content?.trim() || undefined;
+    if (!reply) {
+      console.error("openrouter returned empty response", JSON.stringify(data));
+    }
   }
-
-  const data = await aiRes.json();
-  const reply: string | undefined = data?.choices?.[0]?.message?.content?.trim();
   if (!reply) {
-    console.error("openrouter returned empty response", JSON.stringify(data));
     return json(502, { error: "upstream model error" });
   }
 

@@ -18,6 +18,20 @@
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 }
 
+/* Light mode: follows the visitor's system setting. Same narrow palette,
+ * flipped: off-white page, white cards, near-black text, a deeper blue
+ * accent so links and buttons keep enough contrast on white. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #fafafa;
+    --color-surface: #ffffff;
+    --color-border: #e4e4e7;
+    --color-fg: #18181b;
+    --color-fg-muted: #52525b;
+    --color-accent: #2563eb;
+  }
+}
+
 /* Page baseline. Each section below the hero scrolls; the hero owns the
  * initial viewport. overflow-hidden is removed (Phase 1 had it) so the page
  * scrolls past the hero into the rest of the portfolio. */
@@ -31,7 +45,7 @@ body,
   font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color-scheme: dark;
+  color-scheme: dark light;
 }
 
 #root {

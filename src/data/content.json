@@ -106,7 +106,7 @@
       "stack": [
         "React",
         "Supabase",
-        "Gemini",
+        "OpenRouter",
         "Vercel"
       ],
       "tagline": "This site, with a chat box that answers questions about my work.",

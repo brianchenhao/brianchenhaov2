@@ -44,10 +44,10 @@ export function Hero() {
   })
 
   return (
-    <section id="hero" className="relative w-full">
+    <section id="hero" className="relative w-full px-6">
       {/* The hero owns the first viewport. Below md the layout stacks so the
        * portrait sits under the intro. */}
-      <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-10 px-6 py-20 md:flex-row md:items-center md:gap-12 md:py-0">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col items-stretch gap-10 py-20 md:flex-row md:items-center md:gap-12 md:py-0">
         <div className="flex flex-col justify-center gap-6 md:w-1/2">
           <motion.p
             {...enter(0.1)}
